@@ -29,6 +29,7 @@ import {
   SkipForward,
   Plus,
   Info,
+  UserRound,
 } from "lucide-react";
 import catalogSeed from "./catalog.json";
 import { supabase } from "./supabase";
@@ -590,12 +591,16 @@ function App() {
           season: 0,
           index: i + 1,
         }));
-  const nextEpisode = (() => {
-    if (!selected || !episode) return null;
+  const episodeNavigation = (() => {
+    if (!selected || !episode) return { previous: null, next: null };
     const episodes = allEpisodes(selected);
     const currentIndex = episodes.findIndex((ep) => ep.id === episode.id);
-    return currentIndex >= 0 ? episodes[currentIndex + 1] || null : null;
+    return {
+      previous: currentIndex > 0 ? episodes[currentIndex - 1] : null,
+      next: currentIndex >= 0 ? episodes[currentIndex + 1] || null : null,
+    };
   })();
+  const nextEpisode = episodeNavigation.next;
   const playNextEpisode = () => {
     if (!nextEpisode) return;
     play(nextEpisode, selected);
@@ -618,9 +623,17 @@ function App() {
     try {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
         const fullscreenRequest = document.documentElement.requestFullscreen();
-        fullscreenRequest?.catch((error) => {
+        fullscreenRequest?.then(() => {
+          // Android y navegadores compatibles pueden girar el dispositivo.
+          // En iPhone/iOS se aplica la presentación horizontal mediante CSS.
+          if (screen.orientation?.lock) {
+            screen.orientation.lock("landscape").catch(() => {});
+          }
+        }).catch((error) => {
           console.warn("El navegador no permitió activar la pantalla completa automáticamente:", error);
         });
+      } else if (screen.orientation?.lock) {
+        screen.orientation.lock("landscape").catch(() => {});
       }
     } catch (error) {
       console.warn("No se pudo solicitar la pantalla completa:", error);
@@ -846,7 +859,7 @@ function App() {
           >
             {user.avatarUrl
               ? <img src={user.avatarUrl} alt="" />
-              : (user.name || user.email || "A").slice(0, 1).toUpperCase()}
+              : <UserRound size={21} strokeWidth={2} />}
           </button>}
           {userMenuOpen && <div className="account-dropdown profile-account-dropdown">
             <strong>{user?.name || "ARMY"}</strong>
@@ -1314,12 +1327,6 @@ function App() {
                   </div>
                 ))}
             </div>
-            <p className="notice">
-              <ShieldCheck size={16} /> Los episodios están organizados, pero
-              todavía tienes que añadir una fuente de reproducción autorizada
-              desde Administración. No se descargan ni alojan vídeos
-              automáticamente.
-            </p>
             </section>
           </div>
         )}
@@ -1328,14 +1335,16 @@ function App() {
             <button className="player-back" onClick={backFromPlayer}>
               <ArrowLeft size={18} /> Volver
             </button>
-            <button
-              className="player-next"
-              onClick={playNextEpisode}
-              disabled={!nextEpisode}
-              title={nextEpisode ? `Siguiente: ${nextEpisode.title}` : "No hay más episodios"}
-            >
-              Siguiente capítulo <SkipForward size={18} />
-            </button>
+            <div className="player-episode-controls" aria-label="Navegación de capítulos">
+              <button
+                className="player-next"
+                onClick={playNextEpisode}
+                disabled={!nextEpisode}
+                title={nextEpisode ? `Siguiente: ${nextEpisode.title}` : "No hay más episodios"}
+              >
+                Siguiente <SkipForward size={18} />
+              </button>
+            </div>
             <div className="player-screen player-screen-cinema">
               {episode.source ? (
                 <YouTubePlayer

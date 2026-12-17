@@ -4387,8 +4387,8 @@ footer small {
 .topbar.bangtan-header .brand {
     display: grid;
     place-items: center;
-    width: 80px;
-    height: 80px;
+    width: 48px;
+    height: 48px;
     min-width: 48px;
     padding: 0;
     margin: 0;
@@ -4402,8 +4402,8 @@ footer small {
 }
 .topbar.bangtan-header .brand-icon {
     display: block;
-    width: 75px;
-    height: 75px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
 }
 .login-art {
@@ -5126,7 +5126,13 @@ footer small {
 
 
 /* Mejor legibilidad: texto escrito dentro de los campos */
-
+.login-form input,
+.login-form input[type="email"],
+.login-form input[type="password"],
+.login-form input[type="text"] {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+}
 
 
 /* Mantener el mismo tamaño de texto al escribir y al enfocar el input */
@@ -5149,3 +5155,1626 @@ footer small {
 }
 
 
+/* iPhone/iOS Safari: 16px evita el zoom automático al enfocar campos */
+.login-form input,
+.login-form input:hover,
+.login-form input:focus,
+.login-form input:active,
+.login-form input:-webkit-autofill,
+.login-form input:-webkit-autofill:hover,
+.login-form input:-webkit-autofill:focus {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    -webkit-text-size-adjust: 100% !important;
+}
+
+
+/* BANGTAN+ — ajuste responsive general para móviles y tablets */
+@media (max-width: 900px) {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root,
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .main-wrap,
+  .main-wrap.main-wrap-home {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .topbar.bangtan-header {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    gap: 8px 10px;
+  }
+
+  .topbar.bangtan-header .brand,
+  .topbar.bangtan-header .top-right,
+  .topbar.bangtan-header .mobile-toggle {
+    min-width: 0;
+  }
+
+  .topbar.bangtan-header .header-search-centered,
+  .topbar.bangtan-header .header-search-input-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .home-featured {
+    width: calc(100% - 28px);
+    max-width: 100%;
+    min-width: 0;
+    height: clamp(420px, 62svh, 560px);
+    min-height: 420px;
+    margin: 12px 14px 28px;
+    border-radius: 16px;
+  }
+
+  .home-featured-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .home-featured-shade {
+    background:
+      linear-gradient(0deg, rgba(8,5,12,.98) 0%, rgba(8,5,12,.82) 43%, rgba(8,5,12,.18) 100%);
+  }
+
+  .home-featured-content {
+    left: 20px;
+    right: 20px;
+    bottom: 76px;
+    top: auto;
+    width: auto;
+    max-width: 620px;
+    transform: none;
+  }
+
+  .home-featured-content h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(27px, 5vw, 38px);
+    line-height: 1.06;
+    letter-spacing: -.8px;
+  }
+
+  .home-featured-content p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-line-clamp: 3;
+  }
+
+  .home-featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+  }
+
+  .home-featured-actions button {
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .home-featured-controls {
+    right: 14px;
+    bottom: 15px;
+    left: 14px;
+    justify-content: flex-end;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .home-featured-dots {
+    min-width: 0;
+    max-width: calc(100% - 82px);
+    overflow: hidden;
+  }
+
+  .main-wrap-home > .section-title,
+  .main-wrap-home .home-rail > .section-title {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 18px;
+    margin-inline: 0;
+  }
+
+  .main-wrap-home .home-rail,
+  .main-wrap-home > .continue-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .main-wrap-home .home-rail-track {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-left: 18px;
+    padding-right: 18px;
+    scroll-padding-inline: 18px;
+  }
+
+  .main-wrap-home .home-rail-card,
+  .main-wrap-home .continue-row .continue-card {
+    flex: 0 0 min(76vw, 310px);
+    width: min(76vw, 310px);
+    min-width: 0;
+  }
+
+  .main-wrap-home > .continue-row {
+    margin-inline: 0;
+    padding-inline: 18px;
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+  .topbar.bangtan-header {
+    padding-top: max(9px, env(safe-area-inset-top));
+    padding-bottom: 10px;
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap {
+    min-height: 46px;
+    border-radius: 13px;
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap input {
+    font-size: 16px;
+  }
+
+  .home-featured {
+    width: calc(100% - 20px);
+    height: clamp(430px, 61svh, 540px);
+    min-height: 430px;
+    margin: 10px 10px 25px;
+    border-radius: 14px;
+  }
+
+  .home-featured-image {
+    object-position: 55% center;
+  }
+
+  .home-featured-content {
+    left: 16px;
+    right: 16px;
+    bottom: 72px;
+  }
+
+  .home-featured-content .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .home-featured-content h1 {
+    font-size: clamp(25px, 7.2vw, 32px);
+    margin: 10px 0 9px;
+  }
+
+  .home-featured-content p {
+    font-size: 13px;
+    -webkit-line-clamp: 2;
+  }
+
+  .home-featured-actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .home-featured-actions button {
+    min-height: 42px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .home-featured-controls {
+    right: 12px;
+    bottom: 13px;
+    left: 12px;
+  }
+
+  .home-featured-controls > button {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  .home-featured-dots {
+    gap: 5px;
+  }
+
+  .home-featured-dots button {
+    flex: 0 0 6px;
+  }
+
+  .home-featured-dots button.active {
+    flex-basis: 18px;
+  }
+
+  .main-wrap-home > .section-title,
+  .main-wrap-home .home-rail > .section-title {
+    padding-inline: 16px;
+  }
+
+  .main-wrap-home .home-rail-track {
+    gap: 12px;
+    padding: 12px 16px 30px;
+    margin: 0;
+  }
+
+  .main-wrap-home .home-rail-card,
+  .main-wrap-home .continue-row .continue-card {
+    flex-basis: 78vw;
+    width: 78vw;
+  }
+
+  .main-wrap-home > .continue-row {
+    padding: 12px 16px 34px;
+  }
+
+  .main-wrap-home .home-rail-track,
+  .main-wrap-home > .continue-row {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+}
+
+/* Tablets en horizontal: evita columnas estrechas y controles apretados */
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-featured {
+    height: clamp(430px, 58vw, 520px);
+  }
+
+  .home-featured-content {
+    max-width: 54%;
+  }
+
+  .main-wrap-home .home-rail-card,
+  .main-wrap-home .continue-row .continue-card {
+    flex-basis: min(38vw, 300px);
+    width: min(38vw, 300px);
+  }
+}
+
+
+/* HEADER GLOBAL — sticky real y ancho completo en desktop, tablet y móvil */
+.topbar.bangtan-header {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background: rgba(11, 8, 18, .97);
+  border-bottom: 1px solid rgba(190, 130, 255, .18);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* No permitir que el layout reduzca el header en pantallas estrechas. */
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.topbar.bangtan-header .top-right.account-menu-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  min-width: 42px;
+  margin-left: auto;
+  z-index: 1002;
+}
+
+.topbar.bangtan-header .avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #6d35a0, #bd72ed);
+  border: 1px solid rgba(226, 174, 255, .8);
+  padding: 0;
+}
+
+.topbar.bangtan-header .avatar svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.topbar.bangtan-header .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Tablet y móvil: menú, marca y usuario en primera fila; búsqueda debajo. */
+@media (max-width: 900px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .topbar.bangtan-header {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    width: 100%;
+    min-height: 64px;
+    height: auto;
+    margin: 0;
+    padding: max(9px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 11px max(14px, env(safe-area-inset-left));
+  }
+
+  .topbar.bangtan-header > .mobile-toggle {
+    display: grid;
+    order: 0;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 40px;
+    place-items: center;
+    margin: 0;
+  }
+
+  .topbar.bangtan-header > .brand {
+    order: 1;
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topbar.bangtan-header > .brand .brand-icon {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .topbar.bangtan-header > .top-right.account-menu-wrap {
+    order: 2;
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 42px;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .topbar.bangtan-header > .header-search.header-search-centered {
+    order: 3;
+    position: relative;
+    inset: auto;
+    display: block;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    transform: none;
+    z-index: 1001;
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    box-sizing: border-box;
+    border-radius: 14px;
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .topbar.bangtan-header > .nav {
+    order: 4;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    z-index: 1002;
+  }
+
+  .topbar.bangtan-header .account-dropdown {
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    z-index: 1003;
+  }
+}
+
+/* Móvil estrecho: no encoger el header ni sacar elementos del viewport. */
+@media (max-width: 480px) {
+  .topbar.bangtan-header {
+    gap: 7px 10px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap {
+    min-height: 44px;
+  }
+
+  .topbar.bangtan-header .header-search-input-wrap input {
+    font-size: 16px;
+  }
+
+  .topbar.bangtan-header .avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+}
+
+/* Escritorio: sticky y perfil anclado al extremo derecho. */
+@media (min-width: 901px) {
+  .topbar.bangtan-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 76px;
+  }
+
+  .topbar.bangtan-header .top-right.account-menu-wrap {
+    margin-left: auto;
+  }
+}
+
+
+/* FIX MÓVIL/TABLET: separar las filas para que los títulos no se monten */
+@media (max-width: 900px) {
+  .main-wrap.main-wrap-home {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 0 48px;
+    overflow: visible;
+  }
+
+  .main-wrap-home > .section-title {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 0;
+    margin: 24px 0 10px;
+    padding: 0 16px;
+    clear: both;
+    z-index: 1;
+  }
+
+  /* Continuar viendo: carrusel horizontal con altura propia y separación real. */
+  .main-wrap-home > .continue-row {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0 0 34px;
+    padding: 8px 16px 26px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-wrap-home > .continue-row > .continue-card {
+    display: flex;
+    flex: 0 0 min(78vw, 320px);
+    width: min(78vw, 320px);
+    max-width: min(78vw, 320px);
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .main-wrap-home > .continue-row .continue-art {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .main-wrap-home > .continue-row .continue-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main-wrap-home > .continue-row .continue-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-wrap-home > .continue-row .continue-card > * {
+    min-width: 0;
+  }
+
+  /* Los carruseles de categorías no deben usar márgenes negativos heredados. */
+  .main-wrap-home .home-rail {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0 0 28px;
+    padding: 0;
+    clear: both;
+    overflow: visible;
+  }
+
+  .main-wrap-home .home-rail > .section-title {
+    position: relative;
+    margin: 22px 0 10px;
+    padding: 0 16px;
+    min-height: 0;
+  }
+
+  .main-wrap-home .home-rail-shell {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .main-wrap-home .home-rail-track {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 8px 16px 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-wrap-home .home-rail .home-rail-card {
+    position: relative;
+    flex: 0 0 min(78vw, 320px);
+    width: min(78vw, 320px);
+    max-width: min(78vw, 320px);
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .main-wrap-home .home-rail-poster,
+  .main-wrap-home .home-rail-poster .poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .main-wrap-home .home-rail-caption {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 2px 3px;
+    line-height: 1.35;
+  }
+
+  .main-wrap-home .home-rail-caption b,
+  .main-wrap-home .home-rail-caption small {
+    display: block;
+    line-height: 1.35;
+  }
+
+  .main-wrap-home .home-rail .media-hover-panel {
+    display: none;
+  }
+
+  .main-wrap-home .home-rail-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-wrap.main-wrap-home {
+    padding-top: 10px;
+    padding-bottom: 38px;
+  }
+
+  .main-wrap-home > .section-title,
+  .main-wrap-home .home-rail > .section-title {
+    margin-top: 22px;
+    margin-bottom: 9px;
+    padding-inline: 15px;
+  }
+
+  .main-wrap-home > .continue-row {
+    gap: 11px;
+    margin-bottom: 30px;
+    padding: 7px 15px 22px;
+  }
+
+  .main-wrap-home > .continue-row > .continue-card,
+  .main-wrap-home .home-rail .home-rail-card {
+    flex-basis: 80vw;
+    width: 80vw;
+    max-width: 80vw;
+  }
+
+  .main-wrap-home .home-rail-track {
+    gap: 11px;
+    padding: 7px 15px 16px;
+  }
+
+  .main-wrap-home .home-rail {
+    margin-bottom: 24px;
+  }
+}
+
+
+/* Centrar el carrusel "Continuar viendo" en móvil, con márgenes simétricos */
+@media (max-width: 900px) {
+  .main-wrap-home > .continue-row {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    margin-left: 0;
+    margin-right: 0;
+    scroll-padding-left: 24px;
+    scroll-padding-right: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-wrap-home > .continue-row {
+    padding-left: 20px;
+    padding-right: 20px;
+    scroll-padding-left: 20px;
+    scroll-padding-right: 20px;
+  }
+}
+
+
+/* EXPLORAR / TODO EL CATÁLOGO — márgenes laterales consistentes en móvil y tablet */
+@media (max-width: 900px) {
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px 18px 48px;
+    margin: 0 auto;
+    overflow-x: clip;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .page-heading {
+    width: 100%;
+    margin: 4px 0 20px;
+    padding: 0;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .page-heading h1 {
+    font-size: clamp(25px, 5vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -.7px;
+    margin: 0 0 6px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .page-heading p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .category-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 24px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .category-tiles button {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 76px;
+    padding: 12px 8px;
+    border-radius: 12px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .category-tiles button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .section-title {
+    width: 100%;
+    margin: 20px 0 12px;
+    padding: 0;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .catalog-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .poster-button,
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .poster-button .poster {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .poster-button .poster {
+    height: auto;
+    aspect-ratio: 2 / 3;
+    border-radius: 11px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .card-caption {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 2px 0;
+    text-align: left;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .card-caption b,
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .card-caption small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) {
+    padding: 18px 14px 40px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .category-tiles {
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) > .catalog-grid {
+    gap: 16px 10px;
+  }
+
+  .main-wrap:not(.main-wrap-home):not(.main-wrap-player) .poster-button .poster {
+    border-radius: 9px;
+  }
+}
+
+
+/* FICHA DE CONTENIDO — evitar recortes y desplegables fuera de pantalla */
+.detail-modal-backdrop {
+  box-sizing: border-box;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-modal-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.detail-modal-panel *,
+.detail-modal-panel *::before,
+.detail-modal-panel *::after {
+  box-sizing: border-box;
+}
+
+.detail-modal-panel .season-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 250px);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.detail-modal-panel .season-head > div {
+  min-width: 0;
+}
+
+.detail-modal-panel .season-head select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 46px;
+  padding: 0 38px 0 14px;
+  margin: 0;
+  border-radius: 12px;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.detail-modal-panel .episode-list {
+  width: 100%;
+  min-width: 0;
+}
+
+.detail-modal-panel .episode-row {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.detail-modal-panel .episode-row > *,
+.detail-modal-panel .episode-info {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .detail-modal-backdrop {
+    padding: max(12px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+  }
+
+  .detail-modal-panel {
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100dvh - 30px);
+    padding: 22px 18px 24px;
+    margin: 0 auto;
+    border-radius: 16px;
+  }
+
+  .detail-modal-panel .detail-hero {
+    display: grid;
+    grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .detail-modal-panel .detail-hero > * {
+    min-width: 0;
+  }
+
+  .detail-modal-panel .detail-info h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(20px, 4vw, 28px);
+    line-height: 1.12;
+  }
+
+  .detail-modal-panel .detail-info p {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .detail-modal-panel .season-head {
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 230px);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .detail-modal-panel .season-head h2 {
+    font-size: 18px;
+    line-height: 1.2;
+    overflow-wrap: normal;
+  }
+
+  .detail-modal-panel .season-head p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .detail-modal-panel .season-head select {
+    font-size: 15px;
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-modal-backdrop {
+    padding: max(8px, env(safe-area-inset-top)) 8px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .detail-modal-panel {
+    width: 100%;
+    max-height: calc(100dvh - 18px);
+    padding: 20px 14px 22px;
+    border-radius: 14px;
+  }
+
+  .detail-modal-panel .detail-hero {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .detail-modal-panel .detail-hero .poster,
+  .detail-modal-panel .detail-hero .poster-large {
+    width: 96px;
+    max-width: 96px;
+    height: 138px;
+    min-height: 0;
+  }
+
+  .detail-modal-panel .detail-info .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .detail-modal-panel .detail-info h1 {
+    margin: 6px 0 7px;
+    font-size: 20px;
+  }
+
+  .detail-modal-panel .detail-info p {
+    margin: 0 0 8px;
+    font-size: 12px;
+  }
+
+  .detail-modal-panel .detail-tags {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .detail-modal-panel .detail-tags span {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  .detail-modal-panel .detail-info .btn {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  /* Apilar el selector debajo del encabezado: nunca se sale por el lateral. */
+  .detail-modal-panel .season-head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin: 18px 0 14px;
+  }
+
+  .detail-modal-panel .season-head > div {
+    width: 100%;
+  }
+
+  .detail-modal-panel .season-head h2 {
+    width: 100%;
+    margin: 0 0 5px;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .detail-modal-panel .season-head p {
+    max-width: none;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .detail-modal-panel .season-head select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 12px;
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .detail-modal-panel .episode-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-modal-panel .episode-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 9px;
+    border-radius: 12px;
+  }
+
+  .detail-modal-panel .episode-thumb {
+    flex: 0 0 34%;
+    width: 34%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .detail-modal-panel .episode-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail-modal-panel .episode-info {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-modal-panel .episode-info b {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+}
+
+
+/* FICHA: debe quedar por encima del header sticky; evita que tape la parte superior */
+.detail-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  isolation: isolate;
+}
+
+.detail-modal-catalog {
+  z-index: 0;
+}
+
+.detail-modal-panel {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  margin-top: 0;
+  max-height: calc(100dvh - max(32px, env(safe-area-inset-top)) - max(20px, env(safe-area-inset-bottom)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .detail-modal-backdrop {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .detail-modal-panel {
+    width: 100%;
+    max-height: calc(100dvh - max(28px, env(safe-area-inset-top)) - max(18px, env(safe-area-inset-bottom)));
+  }
+}
+
+
+/* Mantener el header visible mientras la ficha está abierta */
+.topbar.bangtan-header {
+  z-index: 4100;
+}
+
+.detail-modal-backdrop {
+  z-index: 3000;
+  padding-top: 92px;
+  padding-bottom: 20px;
+}
+
+.detail-modal-panel {
+  margin-top: 0;
+  max-height: calc(100dvh - 112px);
+}
+
+@media (max-width: 900px) {
+  /* Header móvil: fila de navegación + buscador */
+  .topbar.bangtan-header {
+    z-index: 4100;
+  }
+
+  .detail-modal-backdrop {
+    z-index: 3000;
+    padding-top: max(116px, calc(env(safe-area-inset-top) + 108px));
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .detail-modal-panel {
+    max-height: calc(100dvh - max(130px, calc(env(safe-area-inset-top) + 122px)));
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-modal-backdrop {
+    padding-top: max(112px, calc(env(safe-area-inset-top) + 104px));
+  }
+
+  .detail-modal-panel {
+    max-height: calc(100dvh - max(126px, calc(env(safe-area-inset-top) + 118px)));
+  }
+}
+
+
+/* Ocultar visualmente la barra de scroll sin desactivar el desplazamiento */
+.detail-modal-panel,
+.detail-modal-backdrop {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* Edge antiguo */
+}
+
+.detail-modal-panel::-webkit-scrollbar,
+.detail-modal-backdrop::-webkit-scrollbar {
+  display: none;               /* Chrome, Safari y Edge */
+  width: 0;
+  height: 0;
+}
+
+
+/* Pequeña separación entre el header sticky y la ficha abierta */
+@media (max-width: 900px) {
+  .detail-modal-backdrop {
+    padding-top: max(120px, calc(env(safe-area-inset-top) + 112px));
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-modal-backdrop {
+    padding-top: max(118px, calc(env(safe-area-inset-top) + 110px));
+  }
+}
+
+
+/* Reproductor móvil en formato horizontal, con navegación lateral */
+.player-episode-controls {
+  position: fixed;
+  z-index: 31;
+  top: 20px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-episode-controls .player-next,
+.player-episode-controls .player-previous {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid #ffffff35;
+  border-radius: 999px;
+  background: #100d18c9;
+  color: #fff;
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+}
+
+.player-episode-controls button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+.player-episode-controls button:not(:disabled):hover {
+  background: #291b38;
+  border-color: #b66bff;
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  /* El área completa gira 90° en móviles que no permiten bloquear orientación
+     (especialmente Safari en iPhone), para mostrar el vídeo en horizontal. */
+  .main-wrap-player {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+    z-index: 5000;
+  }
+
+  .player-cinema {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .player-screen-cinema,
+  .player-screen-cinema iframe,
+  .youtube-player-host,
+  .youtube-player-host iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .player-back {
+    top: 10px;
+    left: 12px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .player-episode-controls {
+    top: 10px;
+    right: 12px;
+    gap: 6px;
+  }
+
+  .player-episode-controls .player-next,
+  .player-episode-controls .player-previous {
+    min-height: 36px;
+    padding: 7px 10px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .main-wrap-player {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    z-index: 5000;
+  }
+
+  .player-cinema,
+  .player-screen-cinema,
+  .player-screen-cinema iframe,
+  .youtube-player-host,
+  .youtube-player-host iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .player-episode-controls {
+    top: 10px;
+    right: 12px;
+  }
+}
+
+
+/* REPRODUCTOR MÓVIL: viewport horizontal real, no un iframe pequeño */
+@media screen and (max-width: 760px) and (orientation: portrait) {
+  .app-shell:has(.main-wrap-player) {
+    overflow: hidden;
+    height: 100dvh;
+  }
+
+  .main-wrap.main-wrap-player {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100vw;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+    z-index: 5000;
+    background: #000;
+  }
+
+  .main-wrap-player .player-wrap.player-cinema {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .main-wrap-player .player-screen.player-screen-cinema {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .main-wrap-player .youtube-player-shell,
+  .main-wrap-player .youtube-player-host {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  .main-wrap-player .youtube-player-host iframe,
+  .main-wrap-player .player-screen-cinema > iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    aspect-ratio: auto;
+  }
+
+  .main-wrap-player .player-back {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 20;
+  }
+
+  .main-wrap-player .player-episode-controls {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 20;
+  }
+
+  .main-wrap-player .player-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+  }
+}
+
+/* Cuando el teléfono ya está en horizontal, usar directamente todo el viewport */
+@media screen and (max-width: 760px) and (orientation: landscape) {
+  .main-wrap.main-wrap-player {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    transform: none;
+    z-index: 5000;
+    background: #000;
+  }
+
+  .main-wrap-player .player-wrap.player-cinema,
+  .main-wrap-player .player-screen.player-screen-cinema {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .main-wrap-player .youtube-player-shell,
+  .main-wrap-player .youtube-player-host,
+  .main-wrap-player .youtube-player-host iframe,
+  .main-wrap-player .player-screen-cinema > iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+  }
+}
+
+
+/* El API de YouTube sustituye el div host por un iframe con tamaño inline.
+   Esta regla fuerza el iframe real a ocupar el lienzo horizontal completo. */
+@media screen and (max-width: 760px) and (orientation: portrait) {
+  .main-wrap.main-wrap-player .player-wrap.player-cinema,
+  .main-wrap.main-wrap-player .player-screen.player-screen-cinema,
+  .main-wrap.main-wrap-player .youtube-player-shell,
+  .main-wrap.main-wrap-player .youtube-player-host {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .main-wrap.main-wrap-player .youtube-player-shell > iframe,
+  .main-wrap.main-wrap-player .youtube-player-shell iframe,
+  .main-wrap.main-wrap-player .player-screen-cinema > iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    aspect-ratio: auto;
+  }
+
+  .main-wrap.main-wrap-player .player-episode-controls {
+    top: 12px;
+    right: 14px;
+    left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+/* En horizontal nativo, el iframe también debe llenar el viewport. */
+@media screen and (max-width: 760px) and (orientation: landscape) {
+  .main-wrap.main-wrap-player .youtube-player-shell > iframe,
+  .main-wrap.main-wrap-player .youtube-player-shell iframe,
+  .main-wrap.main-wrap-player .player-screen-cinema > iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    aspect-ratio: auto;
+  }
+}
+
+/* Un solo botón de avance: sin reservar espacio para el botón anterior. */
+.player-episode-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
