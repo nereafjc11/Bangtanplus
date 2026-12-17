@@ -1,0 +1,19 @@
+
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos de compilación
+dist/
+
+# Archivos temporales
+*.log
+.vite/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

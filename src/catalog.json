@@ -1,0 +1,239 @@
+[
+  {
+    "id": "bon-voyage",
+    "title": "Bon Voyage",
+    "category": "Series",
+    "description": "Las cuatro temporadas de viajes y aventuras de BTS.",
+    "seasons": [
+      {
+        "name": "Temporada 1",
+        "episodes": 8
+      },
+      {
+        "name": "Temporada 2",
+        "episodes": 8
+      },
+      {
+        "name": "Temporada 3",
+        "episodes": 8
+      },
+      {
+        "name": "Temporada 4",
+        "episodes": 8
+      }
+    ]
+  },
+  {
+    "id": "in-the-soop",
+    "title": "BTS In the Soop",
+    "category": "Series",
+    "description": "Momentos de descanso y convivencia.",
+    "seasons": [
+      {
+        "name": "Temporada 1",
+        "episodes": 8
+      },
+      {
+        "name": "Temporada 2",
+        "episodes": 5
+      }
+    ]
+  },
+  {
+    "id": "friendcation",
+    "title": "In the Soop: Friendcation",
+    "category": "Series",
+    "description": "Una escapada entre amigos.",
+    "seasons": [
+      {
+        "name": "Temporada 1",
+        "episodes": 4
+      }
+    ]
+  },
+  {
+    "id": "american-hustle-life",
+    "title": "American Hustle Life",
+    "category": "Series",
+    "description": "Reality de BTS en Los Ángeles.",
+    "seasons": [
+      {
+        "name": "Temporada 1",
+        "episodes": 8
+      }
+    ]
+  },
+  {
+    "id": "seasons-greetings",
+    "title": "Season's Greetings",
+    "category": "Especiales",
+    "description": "Colección anual de especiales.",
+    "years": [
+      "2015",
+      "2016 · partes I–III",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022"
+    ]
+  },
+  {
+    "id": "summer-package",
+    "title": "Summer Package",
+    "category": "Especiales",
+    "description": "Especiales de verano.",
+    "years": [
+      "2015",
+      "2017",
+      "2018",
+      "2019"
+    ]
+  },
+  {
+    "id": "bts-begins",
+    "title": "BTS Begins",
+    "category": "Conciertos",
+    "description": "Concierto y material making.",
+    "parts": [
+      "Parte 1",
+      "Parte 2",
+      "Making"
+    ]
+  },
+  {
+    "id": "muster-magic-busan",
+    "title": "5th Muster: Magic Shop in Busan",
+    "category": "Conciertos",
+    "description": "Concierto y material detrás de cámaras.",
+    "parts": [
+      "Parte 1",
+      "Parte 2",
+      "Rehearsal & D-Day Making Film"
+    ]
+  },
+  {
+    "id": "speak-yourself",
+    "title": "Speak Yourself: São Paulo",
+    "category": "Conciertos",
+    "description": "Contenido behind the scenes.",
+    "parts": [
+      "Behind the scene"
+    ]
+  },
+  {
+    "id": "love-yourself",
+    "title": "Love Yourself",
+    "category": "Conciertos",
+    "description": "Conciertos de la gira.",
+    "parts": [
+      "Seúl",
+      "São Paulo"
+    ]
+  },
+  {
+    "id": "bts-most-one",
+    "title": "BTS Most One",
+    "category": "Conciertos",
+    "description": "Dos días de concierto.",
+    "parts": [
+      "Día 1",
+      "Día 2"
+    ]
+  },
+  {
+    "id": "ptd-seoul",
+    "title": "Permission to Dance On Stage: Seoul",
+    "category": "Conciertos",
+    "description": "Concierto en Seúl.",
+    "parts": [
+      "Concierto"
+    ]
+  },
+  {
+    "id": "yet-to-come-busan",
+    "title": "Yet to Come in Busan",
+    "category": "Conciertos",
+    "description": "Concierto especial en Busan.",
+    "parts": [
+      "Concierto"
+    ]
+  },
+  {
+    "id": "muster-sowozoo",
+    "title": "Muster Sowozoo",
+    "category": "Conciertos",
+    "description": "Fanmeeting de dos días.",
+    "parts": [
+      "Día 1",
+      "Día 2"
+    ]
+  },
+  {
+    "id": "muster-magic-seoul",
+    "title": "Muster Magic Shop",
+    "category": "Conciertos",
+    "description": "Ediciones de Busan, Seúl y Japón.",
+    "parts": [
+      "Busan · Parte 1",
+      "Busan · Parte 2",
+      "Seúl · Parte 1",
+      "Seúl · Parte 2",
+      "Japón · Fanmeeting"
+    ]
+  },
+  {
+    "id": "muster-happy-ever-after",
+    "title": "Muster Happy Ever After — Corea",
+    "category": "Conciertos",
+    "description": "Concierto, CDs y making film.",
+    "parts": [
+      "CD 1",
+      "CD 2",
+      "Making film"
+    ]
+  },
+  {
+    "id": "burn-the-stage-series",
+    "title": "Burn the Stage: Docu-Series",
+    "category": "Documentales",
+    "description": "Docu-serie de ocho episodios. La recopilación no incluye enlaces visibles para los episodios.",
+    "seasons": [
+      {
+        "name": "Episodios",
+        "episodes": 8
+      }
+    ]
+  },
+  {
+    "id": "burn-the-stage-movie",
+    "title": "Burn the Stage: The Movie",
+    "category": "Documentales",
+    "description": "Película dividida en dos partes en la recopilación.",
+    "parts": [
+      "Parte 1",
+      "Parte 2"
+    ]
+  },
+  {
+    "id": "solo-golden",
+    "title": "Golden Live on Stage",
+    "category": "Conciertos en solitario",
+    "description": "Actuación en solitario de Jung Kook.",
+    "parts": [
+      "Concierto"
+    ]
+  },
+  {
+    "id": "solo-dday",
+    "title": "D-DAY: The Final",
+    "category": "Conciertos en solitario",
+    "description": "Concierto en tres días de SUGA / Agust D.",
+    "parts": [
+      "Día 1",
+      "Día 2",
+      "Día 3"
+    ]
+  }
+]
