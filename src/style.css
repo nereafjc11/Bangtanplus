@@ -1159,79 +1159,133 @@ footer small {
 .login-page {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #0a0810
+    grid-template-columns: minmax(0, 1.02fr) minmax(420px, .98fr);
+    background:
+        radial-gradient(ellipse at 82% 12%, rgba(116, 55, 157, .16), transparent 34%),
+        #09070e;
+    isolation: isolate;
 }
 
 .login-art {
-    background: radial-gradient(ellipse at 50% 48%, #603b7c, #281638 50%, #110b19);
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 44%, rgba(157, 83, 207, .38), transparent 36%),
+        radial-gradient(ellipse at 50% 100%, rgba(83, 40, 112, .34), transparent 55%),
+        linear-gradient(145deg, #1a1025 0%, #100b18 58%, #0c0912 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden
+    overflow: hidden;
+    border-right: 1px solid rgba(218, 174, 255, .10);
+}
+
+.login-art::before,
+.login-art::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-art::before {
+    width: min(68vw, 680px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(220, 174, 255, .10);
+    box-shadow: 0 0 100px rgba(173, 92, 231, .10), inset 0 0 90px rgba(173, 92, 231, .07);
+}
+
+.login-art::after {
+    width: min(48vw, 470px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(220, 174, 255, .08);
 }
 
 .login-symbol {
-    font: 800 170px Outfit;
-    color: #f0d6ff;
-    text-shadow: 0 0 70px #c46cff;
-    z-index: 1
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: clamp(190px, 25vw, 310px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(224, 188, 255, .24);
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+    box-shadow: 0 25px 90px rgba(0,0,0,.24), 0 0 90px rgba(177, 91, 235, .18), inset 0 0 45px rgba(217, 168, 255, .08);
+    font: 800 clamp(100px, 13vw, 160px)/1 Outfit, sans-serif;
+    letter-spacing: -12px;
+    padding-right: 12px;
+    color: #f1ddff;
+    text-shadow: 0 0 48px rgba(196, 108, 255, .65);
 }
 
 .login-symbol span {
-    color: #a95ae7
+    color: #b66bff;
 }
 
 .login-brand {
-    font: 800 38px Outfit;
-    z-index: 1
+    position: relative;
+    z-index: 1;
+    margin-top: 30px;
+    font: 800 clamp(27px, 3vw, 38px)/1 Outfit, sans-serif;
+    letter-spacing: -1.2px;
+    color: #fbf7ff;
 }
 
 .login-brand span {
-    color: #c67dff
-}
-
-.login-art p {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #e4caff;
-    z-index: 1
+    color: #c17bff;
 }
 
 .login-orbit {
     position: absolute;
-    width: 430px;
-    height: 430px;
-    border: 1px solid #e1b5ff33;
+    width: min(76vw, 780px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(225, 181, 255, .08);
     border-radius: 50%;
-    box-shadow: 0 0 100px #a752d633
+    box-shadow: 0 0 120px rgba(167, 82, 214, .10);
+    pointer-events: none;
 }
 
 .login-form {
-    width: min(440px, 85%);
+    position: relative;
+    width: min(460px, calc(100% - 64px));
     margin: auto;
-    padding: 45px 0
+    padding: clamp(30px, 5vw, 54px);
+    border: 1px solid rgba(208, 164, 242, .14);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(29, 21, 39, .92), rgba(17, 13, 24, .96));
+    box-shadow: 0 28px 90px rgba(0,0,0,.34), 0 0 55px rgba(154, 82, 204, .08);
+    backdrop-filter: blur(18px);
+}
+
+.login-form .eyebrow {
+    color: #c98bff;
+    letter-spacing: 2px;
+    font-size: 10px;
 }
 
 .login-form h1 {
-    font: 700 34px Outfit;
-    margin: 15px 0 8px
+    font: 700 clamp(29px, 3vw, 36px)/1.12 Outfit, sans-serif;
+    letter-spacing: -.8px;
+    margin: 15px 0 9px;
+    color: #fff;
 }
 
 .login-form>p {
     font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 28px
+    line-height: 1.65;
+    color: #b9adca;
+    margin: 0 0 28px;
 }
 
 .login-form label,
 .modal label {
     display: block;
     font-size: 11px;
-    color: #d4c6df;
-    margin: 16px 0
+    font-weight: 600;
+    color: #d8cce4;
+    margin: 18px 0;
 }
 
 .login-form input,
@@ -1239,37 +1293,89 @@ footer small {
 .modal textarea {
     display: block;
     width: 100%;
-    margin-top: 7px;
-    padding: 13px 14px;
-    border: 1px solid #453452;
-    border-radius: 9px;
-    background: #17111f;
+    margin-top: 8px;
+    padding: 14px 15px;
+    border: 1px solid rgba(184, 145, 211, .24);
+    border-radius: 11px;
+    background: rgba(8, 6, 13, .52);
     color: white;
-    outline: none
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.login-form input::placeholder {
+    color: #80748d;
 }
 
 .login-form input:focus,
 .modal input:focus,
 .modal textarea:focus {
-    border-color: #bb75ee
+    border-color: #b875ef;
+    background: rgba(15, 10, 22, .82);
+    box-shadow: 0 0 0 3px rgba(184, 117, 239, .12);
+}
+
+.login-form .btn.primary {
+    min-height: 48px;
+    margin-top: 8px;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #a94ff0, #d18aff);
+    color: #190d25;
+    box-shadow: 0 10px 28px rgba(161, 78, 234, .24);
+}
+
+.login-form .btn.primary:disabled {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
 }
 
 .text-button {
     display: block;
-    margin: 20px auto 0;
+    margin: 22px auto 0;
+    padding: 8px 4px;
     border: 0;
     background: none;
-    color: #d69aff;
-    font-size: 12px
+    color: #d19aff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: color .2s;
+}
+
+.text-button:hover {
+    color: #f0d7ff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .login-disclaimer {
     display: block;
     text-align: center;
-    color: #8c8095;
+    color: #82768e;
     font-size: 10px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+
+.auth-error,
+.auth-message {
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 12px !important;
     line-height: 1.5;
-    margin-top: 26px
+    margin: 14px 0 0 !important;
+}
+
+.auth-error {
+    color: #ffc1ca !important;
+    background: rgba(170, 45, 70, .12);
+    border: 1px solid rgba(255, 115, 139, .2);
+}
+
+.auth-message {
+    color: #d8c2ff !important;
+    background: rgba(137, 82, 190, .13);
+    border: 1px solid rgba(190, 133, 239, .2);
 }
 
 .modal-backdrop {
@@ -4210,3 +4316,836 @@ footer small {
   -webkit-user-drag: none;
 }
 .crop-controls { margin-top: 4px; }
+
+
+/* Ajustes de acceso y registro */
+@media (max-width: 760px) {
+    .login-page {
+        min-height: 100svh;
+        grid-template-columns: 1fr;
+        padding: 0 0 28px;
+    }
+
+    .login-art {
+        min-height: 235px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(218, 174, 255, .10);
+    }
+
+    .login-symbol {
+        width: 142px;
+        font-size: 78px;
+        letter-spacing: -7px;
+        padding-right: 7px;
+    }
+
+    .login-brand {
+        margin-top: 16px;
+        font-size: 25px;
+    }
+
+    .login-art::before {
+        width: 260px;
+    }
+
+    .login-art::after {
+        width: 205px;
+    }
+
+    .login-orbit {
+        width: 310px;
+    }
+
+    .login-form {
+        width: min(460px, calc(100% - 32px));
+        margin: 24px auto 0;
+        padding: 27px 22px;
+        border-radius: 19px;
+    }
+
+    .login-form h1 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-art {
+        min-height: 205px;
+    }
+
+    .login-form {
+        padding: 24px 18px;
+    }
+
+    .login-form h1 {
+        font-size: 26px;
+    }
+}
+
+
+/* Identidad visual BANGTAN: wordmark de acceso e icono cuadrado del header */
+.topbar.bangtan-header .brand {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    min-width: 48px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    overflow: hidden;
+}
+.topbar.bangtan-header .brand:hover {
+    background: rgba(182, 107, 255, .10);
+}
+.topbar.bangtan-header .brand-icon {
+    display: block;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+.login-art {
+    padding: 0;
+    background: #100718;
+}
+.login-art::before,
+.login-art::after,
+.login-orbit,
+.login-symbol,
+.login-brand {
+    display: none;
+}
+.login-logo-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    object-fit: contain;
+    object-position: center;
+}
+@media (max-width: 640px) {
+    .topbar.bangtan-header .brand {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+    .topbar.bangtan-header .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .login-logo-image {
+        max-height: 34vh;
+        object-fit: contain;
+    }
+}
+
+
+/* BANGTAN — acceso renovado: fondo continuo, logo contenido y tarjeta limpia */
+.login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+    gap: clamp(18px, 3vw, 54px);
+    padding: clamp(20px, 3.2vw, 52px);
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 23% 46%, rgba(116, 35, 177, .25) 0%, transparent 39%),
+        radial-gradient(ellipse at 83% 18%, rgba(81, 35, 119, .16) 0%, transparent 35%),
+        linear-gradient(135deg, #0b0611 0%, #100817 48%, #08070d 100%);
+}
+
+.login-art {
+    min-width: 0;
+    min-height: calc(100vh - clamp(40px, 6.4vw, 104px));
+    min-height: calc(100svh - clamp(40px, 6.4vw, 104px));
+    padding: 24px;
+    border: 0;
+    border-radius: 28px;
+    background: transparent;
+    isolation: isolate;
+}
+
+.login-art::before {
+    display: block;
+    width: min(74%, 650px);
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(142, 49, 211, .24) 0%, rgba(105, 37, 157, .11) 38%, transparent 70%);
+    filter: blur(18px);
+    box-shadow: none;
+    z-index: -1;
+}
+
+.login-art::after {
+    display: none;
+}
+
+.login-logo-image {
+    position: relative;
+    z-index: 1;
+    width: min(82%, 690px);
+    height: auto;
+    max-height: 66vh;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 18px 42px rgba(111, 34, 171, .18));
+}
+
+.login-form {
+    width: min(430px, calc(100% - 12px));
+    margin: auto;
+    padding: clamp(30px, 3.2vw, 44px);
+    border: 1px solid rgba(202, 151, 238, .17);
+    border-radius: 22px;
+    background: linear-gradient(150deg, rgba(31, 21, 42, .84), rgba(15, 11, 22, .91));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .30), 0 0 55px rgba(130, 61, 174, .08);
+    backdrop-filter: blur(22px);
+}
+
+.login-form .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.1px;
+    color: #d29aff;
+}
+
+.login-form h1 {
+    max-width: 360px;
+    margin: 15px 0 10px;
+    font-size: clamp(28px, 2.6vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -1.05px;
+}
+
+.login-form > p {
+    margin-bottom: 25px;
+    color: #b7aabe;
+    font-size: 13px;
+}
+
+.login-form label {
+    margin: 17px 0;
+    color: #d8cce4;
+    font-size: 11px;
+}
+
+.login-form input {
+    min-height: 47px;
+    padding: 13px 14px;
+    border: 1px solid rgba(193, 153, 219, .22);
+    border-radius: 10px;
+    background: rgba(8, 6, 13, .58);
+    color: #fff;
+}
+
+.login-form input:-webkit-autofill,
+.login-form input:-webkit-autofill:hover,
+.login-form input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    box-shadow: 0 0 0 1000px #21172b inset;
+    transition: background-color 9999s ease-out;
+}
+
+.login-form .btn.primary {
+    min-height: 49px;
+    margin-top: 9px;
+    border-radius: 11px;
+    font-size: 13px;
+    letter-spacing: .1px;
+}
+
+.text-button {
+    margin-top: 17px;
+    font-size: 11px;
+}
+
+.login-disclaimer {
+    max-width: 300px;
+    margin: 17px auto 0;
+    font-size: 10px;
+    color: #887b94;
+}
+
+@media (max-width: 900px) {
+    .login-page {
+        grid-template-columns: minmax(0, 1fr) minmax(350px, .95fr);
+        gap: 12px;
+        padding: 18px;
+    }
+    .login-logo-image {
+        width: 90%;
+        max-height: 55vh;
+    }
+    .login-form {
+        width: min(410px, calc(100% - 8px));
+        padding: 30px 26px;
+    }
+}
+
+@media (max-width: 700px) {
+    .login-page {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 12px 16px 30px;
+        overflow: visible;
+        background:
+            radial-gradient(ellipse at 50% 5%, rgba(116, 35, 177, .24), transparent 38%),
+            linear-gradient(145deg, #0b0611 0%, #100817 55%, #08070d 100%);
+    }
+    .login-art {
+        min-height: 0;
+        height: clamp(155px, 26vh, 220px);
+        padding: 8px 12px 0;
+        border: 0;
+    }
+    .login-art::before {
+        width: min(75vw, 300px);
+    }
+    .login-logo-image {
+        width: min(72%, 310px);
+        max-height: 100%;
+    }
+    .login-form {
+        width: min(440px, 100%);
+        margin: 8px auto 0;
+        padding: 27px 23px;
+        border-radius: 19px;
+    }
+    .login-form h1 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+    .login-art {
+        height: 145px;
+    }
+    .login-form {
+        padding: 23px 18px;
+    }
+    .login-form h1 {
+        font-size: 26px;
+    }
+}
+
+
+/* BANGTAN — acceso en una sola columna: logo arriba y formulario debajo */
+.login-page {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2.2vh, 24px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(22px, 4vh, 42px) 18px;
+    overflow-x: hidden;
+}
+
+.login-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 560px);
+    min-height: 0;
+    height: clamp(155px, 28vh, 265px);
+    padding: 8px 18px;
+    border: 0;
+    background: transparent;
+}
+
+.login-art::before {
+    position: absolute;
+    width: min(72vw, 360px);
+    max-height: 100%;
+}
+
+.login-logo-image {
+    display: block;
+    width: min(78%, 390px);
+    max-height: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.login-form {
+    flex: 0 0 auto;
+    width: min(430px, 100%);
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .login-page {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+        padding: 22px 18px 30px;
+    }
+    .login-art {
+        width: min(100%, 520px);
+        height: clamp(150px, 25vh, 230px);
+        min-height: 0;
+    }
+    .login-logo-image {
+        width: min(76%, 350px);
+        max-height: 100%;
+    }
+    .login-form {
+        width: min(430px, 100%);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .login-page {
+        gap: 8px;
+        padding: 18px 16px 26px;
+    }
+    .login-art {
+        width: 100%;
+        height: clamp(135px, 22vh, 190px);
+        padding: 4px 10px;
+    }
+    .login-logo-image {
+        width: min(74%, 300px);
+    }
+    .login-form {
+        width: min(440px, 100%);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-page { padding-right: 12px; padding-left: 12px; }
+    .login-art { height: 128px; }
+}
+
+
+/* BANGTAN — acceso compacto: logo arriba y credenciales en una fila */
+.login-page {
+    justify-content: flex-start;
+    gap: clamp(4px, 1.4vh, 14px);
+    padding: clamp(12px, 2.4vh, 24px) 18px 22px;
+    overflow-y: auto;
+}
+
+.login-art {
+    width: min(100%, 560px);
+    height: clamp(112px, 19vh, 170px);
+    padding: 0 16px;
+    flex: 0 0 auto;
+}
+
+.login-art::before {
+    width: min(48vw, 260px);
+    opacity: .7;
+}
+
+.login-logo-image {
+    width: min(70%, 300px);
+    max-height: 100%;
+}
+
+.login-form {
+    width: min(760px, 100%);
+    padding: clamp(22px, 3vw, 34px);
+    margin: 0 auto;
+}
+
+.login-form h1 {
+    margin: 9px 0 6px;
+    font-size: clamp(25px, 3vw, 32px);
+}
+
+.login-form > p {
+    margin-bottom: 18px;
+}
+
+.login-fields-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin: 0 0 12px;
+}
+
+.login-fields-row label {
+    min-width: 0;
+    margin: 0;
+}
+
+.login-fields-row input {
+    min-width: 0;
+    min-height: 48px;
+}
+
+.login-form .btn.primary {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.login-form .text-button {
+    margin-top: 12px;
+}
+
+.login-form .login-disclaimer {
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .login-page {
+        gap: 8px;
+        padding: 14px 16px 24px;
+    }
+
+    .login-art {
+        height: clamp(105px, 17vh, 145px);
+    }
+
+    .login-logo-image {
+        width: min(68%, 250px);
+    }
+
+    .login-form {
+        width: min(520px, 100%);
+        padding: 22px 20px;
+    }
+
+    .login-fields-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-bottom: 8px;
+    }
+
+    .login-fields-row label {
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-art {
+        height: 100px;
+    }
+
+    .login-form {
+        padding: 20px 16px;
+    }
+}
+
+
+/* BANGTAN — carrusel automático de portadas en la pantalla de acceso */
+.login-page {
+    gap: clamp(8px, 1.8vh, 18px);
+    padding-top: clamp(12px, 2vh, 22px);
+}
+
+.login-art.login-carousel {
+    position: relative;
+    display: block;
+    width: min(100%, 1120px);
+    height: clamp(190px, 29vh, 290px);
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    isolation: isolate;
+    background: #100b18;
+    border: 1px solid rgba(190, 130, 255, .18);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .34);
+}
+
+.login-carousel-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.2vw, 16px);
+    padding: 18px 5%;
+}
+
+.login-carousel-card {
+    position: relative;
+    flex: 0 0 clamp(100px, 12vw, 150px);
+    height: 78%;
+    overflow: hidden;
+    border-radius: 12px;
+    opacity: .48;
+    transform: scale(.82);
+    filter: saturate(.8);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+    animation: login-cover-enter .7s ease both;
+}
+
+.login-carousel-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-carousel-card-0,
+.login-carousel-card-6 {
+    opacity: .25;
+    transform: scale(.72);
+}
+
+.login-carousel-card-1,
+.login-carousel-card-5 {
+    opacity: .48;
+    transform: scale(.84);
+}
+
+.login-carousel-card-2,
+.login-carousel-card-4 {
+    opacity: .76;
+    transform: scale(.94);
+}
+
+.login-carousel-card-3 {
+    opacity: 1;
+    transform: scale(1.04);
+    border: 1px solid rgba(226, 179, 255, .75);
+    box-shadow: 0 0 32px rgba(174, 91, 255, .28), 0 12px 35px rgba(0, 0, 0, .55);
+}
+
+.login-carousel-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(9, 6, 14, .72), transparent 25%, transparent 75%, rgba(9, 6, 14, .72)),
+        linear-gradient(0deg, rgba(9, 6, 14, .82), transparent 58%);
+}
+
+.login-carousel-caption {
+    position: absolute;
+    z-index: 3;
+    left: 24px;
+    right: 24px;
+    bottom: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.login-carousel-caption .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #000;
+}
+
+.login-carousel-caption strong {
+    color: #fff;
+    font: 700 clamp(16px, 2vw, 22px)/1.15 Outfit, sans-serif;
+    text-shadow: 0 2px 12px #000;
+}
+
+@keyframes login-cover-enter {
+    from { opacity: 0; transform: translateY(9px) scale(.8); }
+    to { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+    .login-art.login-carousel {
+        height: clamp(150px, 23vh, 205px);
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .login-carousel-track {
+        gap: 7px;
+        padding: 12px 2%;
+    }
+
+    .login-carousel-card {
+        flex-basis: clamp(68px, 17vw, 105px);
+        height: 72%;
+        border-radius: 8px;
+    }
+
+    .login-carousel-card-0,
+    .login-carousel-card-6 { display: none; }
+
+    .login-carousel-caption {
+        bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-carousel-card { animation: none; }
+}
+
+
+/* BANGTAN+ — acceso en dos columnas con portada cuadrada */
+.login-page {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr) !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: clamp(24px, 5vw, 84px) !important;
+    padding: clamp(24px, 4vw, 64px) clamp(24px, 5vw, 90px) !important;
+}
+
+.login-art.login-carousel {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: min(100%,  min( min(44vw, 76vh), 720px)) !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 76vh !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    background: radial-gradient(circle at 50% 35%, #321052, #100817 72%) !important;
+    border: 1px solid rgba(190, 130, 255, .2) !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .4) !important;
+    isolation: isolate;
+}
+
+.login-carousel-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: login-cover-fade .9s ease both;
+}
+
+.login-carousel-empty {
+    color: #fff;
+    font: 800 clamp(32px, 5vw, 72px)/1 Outfit, sans-serif;
+    letter-spacing: .04em;
+}
+
+.login-carousel-shade {
+    background: linear-gradient(0deg, rgba(8, 4, 14, .82), transparent 42%, rgba(8, 4, 14, .08)) !important;
+}
+
+.login-carousel-caption {
+    bottom: clamp(18px, 3vw, 34px) !important;
+    left: 18px !important;
+    right: 18px !important;
+}
+
+.login-carousel-caption strong {
+    font-size: clamp(16px, 1.8vw, 24px) !important;
+}
+
+.login-form {
+    box-sizing: border-box !important;
+    width: min(100%, 520px) !important;
+    margin: 0 !important;
+}
+
+@keyframes login-cover-fade {
+    from { opacity: .25; transform: scale(1.025); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 760px) {
+    .login-page {
+        min-height: 100vh !important;
+        min-height: 100svh !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-content: center !important;
+        gap: 20px !important;
+        padding: 22px 16px !important;
+    }
+
+    .login-art.login-carousel {
+        width: min(100%, 420px) !important;
+        max-height: none !important;
+        border-radius: 18px !important;
+    }
+
+    .login-form {
+        width: min(100%, 520px) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-carousel-cover { animation: none !important; }
+}
+
+
+/* Formulario de acceso: todos los campos apilados en una sola columna */
+.login-form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+.login-form form {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+}
+
+.login-fields-row {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    gap: 12px !important;
+}
+
+.login-fields-row > label,
+.login-form form > label {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.login-fields-row input,
+.login-form form > label input {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.login-form form > button,
+.login-form form > .btn {
+    width: 100% !important;
+}
+
+
+/* Mejor legibilidad: texto escrito dentro de los campos */
+
+
+
+/* Mantener el mismo tamaño de texto al escribir y al enfocar el input */
+.login-form input,
+.login-form input:hover,
+.login-form input:focus,
+.login-form input:active,
+.login-form input:-webkit-autofill,
+.login-form input:-webkit-autofill:hover,
+.login-form input:-webkit-autofill:focus {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    transform: none !important;
+    -webkit-text-size-adjust: 100% !important;
+}
+
+.login-form input {
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease !important;
+}
+
+

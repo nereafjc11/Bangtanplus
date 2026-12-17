@@ -755,7 +755,7 @@ function App() {
   }
 
   if (!user) {
-    return <Login onLogin={login} />;
+    return <Login onLogin={login} catalog={catalog} />;
   }
 
   return (
@@ -784,8 +784,8 @@ function App() {
         >
           <Menu />
         </button>
-        <button className="brand" onClick={() => { setView("home"); setSelected(null); }}>
-          ◀ <span>BANGTAN</span><b>+</b>
+        <button className="brand" aria-label="BANGTAN - Inicio" onClick={() => { setView("home"); setSelected(null); }}>
+          <img className="brand-icon" src="/bangtan-header-icon.png" alt="" />
         </button>
         <nav className={mobileMenu ? "nav open" : "nav"}>
           {nav.map(([id, label, Icon]) => (
@@ -1397,10 +1397,6 @@ function App() {
           BANGTAN<span>+</span>
         </b>
         <p>Proyecto fan no oficial · No afiliado a HYBE ni a BIGHIT MUSIC.</p>
-        <small>
-          Los derechos de los contenidos pertenecen a sus titulares. Añade
-          únicamente fuentes que tengas derecho a utilizar.
-        </small>
       </footer>}
       {notice && <div className="toast">{notice}</div>}
     </div>
@@ -1586,7 +1582,7 @@ function YouTubePlayer({ source, title, startAt = 0, onProgress, onEnded }) {
   );
 }
 
-function Login({ onLogin }) {
+function Login({ onLogin, catalog = [] }) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
@@ -1594,6 +1590,47 @@ function Login({ onLogin }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const loginCovers = useMemo(
+    () =>
+      (catalog || [])
+        .filter((item) => item && (item.cover_url || item.coverUrl))
+        .map((item) => ({
+          id: item.id || item.slug || item.title,
+          title: item.title || "BANGTAN+",
+          image: item.cover_url || item.coverUrl,
+        })),
+    [catalog],
+  );
+  const [coverOffset, setCoverOffset] = useState(() =>
+    loginCovers.length > 1
+      ? Math.floor(Math.random() * loginCovers.length)
+      : 0,
+  );
+
+  useEffect(() => {
+    if (loginCovers.length < 2) {
+      setCoverOffset(0);
+      return undefined;
+    }
+
+    // Elegir una portada aleatoria al cargar o cuando cambia el catálogo.
+    setCoverOffset(Math.floor(Math.random() * loginCovers.length));
+
+    // Cada 15 segundos, elegir otra portada distinta al azar.
+    const interval = window.setInterval(() => {
+      setCoverOffset((current) => {
+        const currentIndex = current % loginCovers.length;
+        const randomStep = 1 + Math.floor(Math.random() * (loginCovers.length - 1));
+        return (currentIndex + randomStep) % loginCovers.length;
+      });
+    }, 15000);
+
+    return () => window.clearInterval(interval);
+  }, [loginCovers.length]);
+
+  const activeCover = loginCovers.length
+    ? loginCovers[coverOffset % loginCovers.length]
+    : null;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -1620,15 +1657,22 @@ function Login({ onLogin }) {
 
   return (
     <div className="login-page">
-      <div className="login-art">
-        <div className="login-symbol">
-          B<span>+</span>
+      <div className="login-art login-carousel" aria-label="Portadas del catálogo BANGTAN+">
+        {activeCover ? (
+          <img
+            className="login-carousel-cover"
+            key={activeCover.id}
+            src={activeCover.image}
+            alt={activeCover.title}
+          />
+        ) : (
+          <div className="login-carousel-empty">BANGTAN+</div>
+        )}
+        <div className="login-carousel-shade" />
+        <div className="login-carousel-caption">
+          <span className="eyebrow">DESCUBRE TU UNIVERSO ARMY</span>
+          <strong>{activeCover?.title || "Todo BANGTAN+, en un solo lugar"}</strong>
         </div>
-        <div className="login-brand">
-          BANGTAN<span>+</span>
-        </div>
-        <p>YOUR HOME, ARMY 💜</p>
-        <div className="login-orbit" />
       </div>
       <form className="login-form" onSubmit={submit}>
         <span className="eyebrow">BIENVENIDA DE NUEVO</span>
@@ -1652,29 +1696,31 @@ function Login({ onLogin }) {
           </label>
         )}
 
-        <label>
-          Correo electrónico
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="tu@email.com"
-            autoComplete="email"
-            required
-          />
-        </label>
-        <label>
-          Contraseña
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Tu contraseña"
-            autoComplete={invite ? "new-password" : "current-password"}
-            minLength={6}
-            required
-          />
-        </label>
+        <div className="login-fields-row">
+          <label>
+            Correo electrónico
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="tu@email.com"
+              autoComplete="email"
+              required
+            />
+          </label>
+          <label>
+            Contraseña
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Tu contraseña"
+              autoComplete={invite ? "new-password" : "current-password"}
+              minLength={6}
+              required
+            />
+          </label>
+        </div>
 
         <button className="btn primary full" type="submit" disabled={loading}>
           {loading
@@ -1699,7 +1745,7 @@ function Login({ onLogin }) {
         >
           {invite
             ? "¿Ya tienes cuenta? Inicia sesión"
-            : "¿Aún no tienes cuenta? Crear cuenta gratis 💜"}
+            : "¿Aún no tienes cuenta? Crear cuenta gratis"}
         </button>
         <small className="login-disclaimer">
           Crea tu cuenta personal para guardar tu lista y tu progreso de reproducción.
